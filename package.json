@@ -1,0 +1,23 @@
+{
+  "name": "piggymi-character-stroke",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "prepare:data": "node scripts/prepare-data.mjs",
+    "dev": "npm run prepare:data && vite",
+    "build": "npm run prepare:data && vite build",
+    "preview": "vite preview",
+    "predeploy": "npm run build",
+    "deploy": "gh-pages --dist dist --nojekyll"
+  },
+  "dependencies": {
+    "hanzi-writer-data": "2.0.1",
+    "lucide-static": "^0.468.0",
+    "pinyin-pro": "3.29.5"
+  },
+  "devDependencies": {
+    "gh-pages": "^6.3.0",
+    "vite": "^6.3.5"
+  }
+}
