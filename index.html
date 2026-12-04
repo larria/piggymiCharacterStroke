@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#fcf9fb">
+    <meta name="description" content="快速查询单个汉字的普通话读音和笔顺，支持动画演示和逐笔查看。">
+    <title>咪猪头汉字笔画</title>
+    <link rel="icon" href="./piggymi.webp" type="image/webp">
+    <link rel="manifest" href="./manifest.webmanifest">
+    <link rel="apple-touch-icon" href="./apple-touch-icon.png">
+    <script type="module" crossorigin src="./assets/index-DxmsbNOS.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-Bi0Rxb-4.css">
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="shell brand">
+        <img src="./piggymi.webp" alt="" width="36" height="36">
+        <span>咪猪头汉字笔画</span>
+        <button type="button" class="button install-app" id="install-app" hidden>安装应用</button>
+      </div>
+    </header>
+
+    <main class="shell">
+      <section class="lookup" aria-labelledby="page-title">
+        <h1 id="page-title">汉字笔顺查询</h1>
+        <p class="intro">输入一个汉字，听读音、看笔顺。</p>
+
+        <form class="search" id="search-form" role="search" novalidate>
+          <div class="search-field">
+            <span class="search-icon icon" id="search-icon" aria-hidden="true"></span>
+            <label class="sr-only" for="query">要查询的汉字</label>
+            <input id="query" name="zi" type="text" placeholder="输入汉字，如「永」" autocomplete="off"
+              autocapitalize="off" spellcheck="false" enterkeyhint="search" aria-describedby="search-error">
+            <button type="button" class="icon-button clear-button" id="clear" aria-label="清空输入" hidden></button>
+            <button type="submit" class="button primary search-button">查询</button>
+          </div>
+          <p class="notice search-error" id="search-error" role="status" hidden></p>
+        </form>
+
+        <div class="examples" role="group" aria-label="示例汉字">
+          <span>试试这些字</span>
+          <button type="button" data-character="永">永</button>
+          <button type="button" data-character="水">水</button>
+          <button type="button" data-character="好">好</button>
+          <button type="button" data-character="行">行</button>
+          <button type="button" data-character="龍">龍</button>
+        </div>
+      </section>
+
+      <article class="result" aria-label="查询结果">
+        <section class="reading-panel" aria-labelledby="reading-title">
+          <h2 id="reading-title">普通话读音</h2>
+          <div class="reading-main">
+            <p class="pinyin" id="pinyin" lang="zh-Latn"></p>
+            <button type="button" class="button pronounce" id="pronounce"></button>
+          </div>
+          <div class="reading-options" id="reading-options" hidden></div>
+          <p class="reading-example" id="reading-example" hidden></p>
+          <p class="notice speech-error" id="speech-error" role="status" hidden></p>
+        </section>
+
+        <section class="board-panel" aria-labelledby="board-title">
+          <div class="panel-heading">
+            <h2 id="board-title">笔顺动画</h2>
+            <span class="stroke-count" id="stroke-count"></span>
+          </div>
+
+          <div class="board" id="board">
+            <svg class="board-grid" aria-hidden="true" viewBox="0 0 1024 1024">
+              <path d="M512 0V1024 M0 512H1024" vector-effect="non-scaling-stroke"/>
+            </svg>
+            <div class="glyph-fallback" id="glyph-fallback" aria-hidden="true" hidden></div>
+          </div>
+
+          <div class="animation-controls" id="animation-controls" hidden>
+            <button type="button" class="button primary play-button" id="play"></button>
+            <div class="step-controls" role="group" aria-label="逐笔切换">
+              <button type="button" class="icon-button" id="previous" aria-label="上一笔" title="上一笔"></button>
+              <button type="button" class="icon-button" id="next" aria-label="下一笔" title="下一笔"></button>
+            </div>
+            <label class="speed-control">
+              <span class="sr-only">播放速度</span>
+              <select id="speed">
+                <option value="0.5">0.5×</option>
+                <option value="1" selected>1×</option>
+                <option value="1.5">1.5×</option>
+                <option value="2">2×</option>
+              </select>
+              <span class="icon" id="speed-icon" aria-hidden="true"></span>
+            </label>
+          </div>
+          <div class="board-message" id="board-message" hidden>
+            <span id="board-status" role="status"></span>
+            <button type="button" class="button retry-button" id="retry" hidden>重试</button>
+          </div>
+        </section>
+
+        <section class="sequence-panel" id="sequence-panel" aria-labelledby="sequence-title">
+          <h2 id="sequence-title">逐笔查看</h2>
+          <ol class="stroke-list" id="stroke-list"></ol>
+          <p class="sequence-hint" id="sequence-hint">点击一笔，在田字格中查看写法。</p>
+        </section>
+        <div class="sr-only" id="announcement" role="status"></div>
+      </article>
+
+      <footer class="site-footer">
+        <span>笔顺数据来自 <a href="https://github.com/skishore/makemeahanzi" target="_blank" rel="noopener noreferrer">Make Me a Hanzi</a></span>
+        <span class="footer-divider" aria-hidden="true"></span>
+        <span>朗读由浏览器提供</span>
+        <span class="footer-divider" aria-hidden="true"></span>
+        <span class="version-control">
+          <button type="button" class="version-button" id="app-version" title="检查应用更新"></button>
+          <span id="version-status" role="status"></span>
+        </span>
+      </footer>
+    </main>
+    <dialog class="install-instructions" id="install-instructions" aria-labelledby="install-title">
+      <h2 id="install-title">安装汉字笔画</h2>
+      <p>在浏览器的分享菜单中选择「添加到主屏幕」。如果菜单里有「安装应用」，也可以直接选择它。</p>
+      <form method="dialog">
+        <button type="submit" class="button primary">知道了</button>
+      </form>
+    </dialog>
+  </body>
+</html>

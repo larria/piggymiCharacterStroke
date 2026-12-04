@@ -1,0 +1,5 @@
+node_modules/
+dist/
+public/hanzi/
+public/licenses/
+.DS_Store
